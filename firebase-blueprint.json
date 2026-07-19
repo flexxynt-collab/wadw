@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile data",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string", "maxLength": 30 },
+        "displayName": { "type": "string", "maxLength": 50 },
+        "bio": { "type": "string", "maxLength": 300 },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "bannerUrl": { "type": "string", "maxLength": 500 },
+        "theme": { "type": "string", "maxLength": 30 },
+        "glowIntensity": { "type": "string", "maxLength": 30 },
+        "musicUrl": { "type": "string", "maxLength": 500 },
+        "links": { 
+          "type": "array",
+          "maxLength": 50,
+          "items": { "$ref": "ProfileLink" }
+        },
+        "socials": {
+          "type": "array",
+          "maxLength": 20,
+          "items": { "$ref": "SocialLink" }
+        }
+      }
+    },
+    "ProfileLink": {
+      "title": "Profile Link",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 20 },
+        "title": { "type": "string", "maxLength": 100 },
+        "url": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" }
+      }
+    },
+    "SocialLink": {
+      "title": "Social Link",
+      "type": "object",
+      "properties": {
+        "platform": { "type": "string", "maxLength": 30 },
+        "url": { "type": "string", "maxLength": 500 }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profiles"
+    }
+  }
+}
